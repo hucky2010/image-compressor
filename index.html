@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Image Compressor | Compress JPG PNG WebP Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #0f0f0f; color:#eee; font-family:system-ui; }
+        .container { max-width:1000px; margin:0 auto; padding:20px; }
+        .upload-box { border:2px dashed #444; padding:40px; text-align:center; border-radius:16px; transition:0.3s; }
+        .upload-box:hover { border-color:#6366f1; }
+        .btn { background:#6366f1; padding:12px 24px; border-radius:10px; color:white; font-weight:bold; }
+        .btn:hover { background:#4f46e5; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-4xl font-bold text-center my-6">Free Image Compressor</h1>
+        <p class="text-center text-gray-400 mb-8">Compress JPG, PNG, WebP online for free, no watermark</p>
+
+        <!-- 广告位1（后期放广告） -->
+        <div class="bg-gray-800 p-4 rounded-xl mb-8 text-center">AD SPACE 1</div>
+
+        <div class="upload-box mb-8">
+            <input type="file" id="fileInput" accept="image/*" class="hidden">
+            <button onclick="document.getElementById('fileInput').click()" class="btn">Upload Image</button>
+            <p class="mt-4 text-gray-400">Drag & drop or click to upload</p>
+        </div>
+
+        <div id="result" class="hidden bg-gray-800 p-6 rounded-xl text-center">
+            <h3 class="text-xl mb-4">Compressed Successfully</h3>
+            <a id="downloadBtn" class="btn inline-block">Download Image</a>
+        </div>
+
+        <!-- 广告位2 -->
+        <div class="bg-gray-800 p-4 rounded-xl mt-8 text-center">AD SPACE 2</div>
+    </div>
+
+    <script>
+        // 简单前端压缩逻辑
+        const fileInput = document.getElementById('fileInput');
+        const result = document.getElementById('result');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        fileInput.onchange = async e => {
+            const file = e.target.files[0];
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = async ev => {
+                const img = new Image();
+                img.src = ev.target.result;
+                await new Promise(resolve=>img.onload=resolve);
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = img.width;
+                canvas.height = img.height;
+                ctx.drawImage(img,0,0);
+                const blob = await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.7));
+                const url = URL.createObjectURL(blob);
+                downloadBtn.href = url;
+                downloadBtn.download = 'compressed.jpg';
+                result.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        };
+    </script>
+</body>
+</html>
